@@ -1,4 +1,4 @@
-import { Card, Action, ProfileContent } from "../../examples/11-slots.lloom"
+import { Card, Action, ProfileContent } from "./components.lloom"
 
 region SlotCases "名片插槽" (360, 640) {
   layer Content {

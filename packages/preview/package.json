@@ -1,17 +1,18 @@
 {
   "name": "@lonyi/lloom-preview",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Design catalog and coverage for lloom component implementations",
   "license": "MIT",
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "https://github.com/longyi-0x0/lloom.git",
+    "url": "https://github.com/longyi-0x0/lloom-preview.git",
     "directory": "packages/preview"
   },
   "dependencies": {
-    "@lonyi/lloom-core": "workspace:*",
-    "import-meta-resolve": "4.2.0"
+    "@lonyi/lloom-core": "0.13.1",
+    "import-meta-resolve": "4.2.0",
+    "@lonyi/lloom-project": "0.1.1"
   },
   "devDependencies": {
     "@types/node": "22.20.8"

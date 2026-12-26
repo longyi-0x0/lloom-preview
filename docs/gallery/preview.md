@@ -8,7 +8,7 @@
 
 ```sh
 cd conformance/preview/react
-node ../../../apps/cli/cli.cjs preview --open
+lloom preview --open
 ```
 
 [React](../../conformance/preview/react/controls.lloom.tsx)、[Vue](../../conformance/preview/vue/actions.lloom.ts) 和 [Swift](../../conformance/preview/swift/Runner.swift) 使用同一[按钮设计](../../conformance/preview/controls.lloom)。React 工程的 `lloom.package.json` 只需 `{"design":"..","runner":"react"}`。独立项目安装 CLI 及对应 SDK，或按[启动协议](runner.md)配置自己的可执行程序。只在可信项目中执行命令。
@@ -37,10 +37,10 @@ MCP 提供 `lloom.preview.list`、`lloom.preview.inspect`、`lloom.preview.rende
 由验收方导出设计输入，实现仓库用自己的程序读取 JSON、挂载组件并返回证据。下面以 macOS 为例。其他语言只需替换中间的编译和采集步骤。
 
 ```sh
-node apps/cli/cli.cjs preview export './controls.lloom#Button' --root conformance/preview > design.json
+lloom preview export './controls.lloom#Button' --root conformance/preview > design.json
 swiftc conformance/preview/swift/{Button,NativePreview,main}.swift -o /tmp/button-preview
 /tmp/button-preview local-build-1 < design.json > evidence.json
-node apps/cli/cli.cjs preview check './controls.lloom#Button' --root conformance/preview --evidence evidence.json
+lloom preview check './controls.lloom#Button' --root conformance/preview --evidence evidence.json
 ```
 
 省略地址可导出整个公开目录。设计 JSON 中的 `schemaVersion` 为 1，`components` 是分组、名称及状态目录，`cases` 按设计声明展开。每项包含设计地址 `design`、摘要 `snapshot`、状态 ID `state`（无状态为 null）、`size`、取景 `box`、参数、条件、事件、约束、白底 1× 参考图 `png` 和 `inputId`。图片为不带前缀的 Base64 PNG。取景包含可见浮层，原点可为负数。按 `size` 布置组件，按 `box` 采集。下面以占位值说明结果结构。
@@ -132,14 +132,14 @@ Vue 支持 TypeScript 组件和 [Vue 单文件组件](../../conformance/preview/
 Preview 可以挂载带真实子组件的父级，再用 `--instance` 选择其设计实例。 `--selector` 指向实际画面中可唯一定位的元素。报告分别记录外框坐标和局部图像，包含该设计实例的浮层。同一次控件操作仍在截图后由父级的 `verify` 实际执行。
 
 ```sh
-node apps/cli/cli.cjs preview run './gallery.lloom#GalleryView' \
-  --root packages/ui/docs --target local=conformance/preview/gallery \
+lloom preview run './gallery.lloom#GalleryView' \
+  --root "$(dirname "$(node -p 'require.resolve("@lonyi/lloom-ui/gallery.lloom")')")" --target local=conformance/preview/gallery \
   --state Overview --instance GalleryView.Overview.content.Controls.items.Content.card7 \
   --selector '.card[href*="file=panel.lloom"][href*="region=Button"]' \
   --json
 ```
 
-[Design 的浏览器画廊](../../apps/design/gallery/index.html)可直接打开目录，也可以从工作台左侧打开当前项目。[离线导出](../../apps/design/gallery/export.mjs)保留纯设计用途。当前画廊证据页展示已采集的实现。实时组件画廊从实现仓库启动。页面内组合由真实父级提供，框架插槽自动构造见[后续计划](../plan/component-fidelity.md)。
+[Design 的浏览器画廊](https://github.com/longyi-0x0/lloom-design/blob/main/gallery/index.html)可直接打开目录，也可以从工作台左侧打开当前项目。[离线导出](https://github.com/longyi-0x0/lloom-design/blob/main/gallery/export.mjs)保留纯设计用途。当前画廊证据页展示已采集的实现。实时组件画廊从实现仓库启动。页面内组合由真实父级提供，框架插槽自动构造见[后续计划](https://github.com/longyi-0x0/lloom/blob/f43c13b1549ea2258d3e807ff6643689e841f0c1/docs/plan/component-fidelity.md)。
 
 ## 分发 Preview
 

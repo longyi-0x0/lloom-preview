@@ -1,18 +1,18 @@
 {
   "name": "@lonyi/lloom-preview-runner",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Preview protocol host, snapshot gallery and component verification",
   "license": "MIT",
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "https://github.com/longyi-0x0/lloom.git",
+    "url": "https://github.com/longyi-0x0/lloom-preview.git",
     "directory": "packages/preview-runner"
   },
   "dependencies": {
     "@lonyi/lloom-preview": "workspace:*",
-    "@lonyi/lloom-renderer-svg": "workspace:*",
-    "@lonyi/lloom-ui": "workspace:*",
+    "@lonyi/lloom-renderer-svg": "0.6.6",
+    "@lonyi/lloom-ui": "0.5.1",
     "@resvg/resvg-js": "2.6.2",
     "pngjs": "7.0.0"
   },

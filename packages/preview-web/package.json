@@ -1,21 +1,21 @@
 {
   "name": "@lonyi/lloom-preview-web",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Browser renderer and live gallery for React and Vue Preview Runners",
   "license": "MIT",
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "https://github.com/longyi-0x0/lloom.git",
+    "url": "https://github.com/longyi-0x0/lloom-preview.git",
     "directory": "packages/preview-web"
   },
   "dependencies": {
     "@lonyi/lloom-preview": "workspace:*",
-    "@lonyi/lloom-renderer-svg": "workspace:*",
+    "@lonyi/lloom-renderer-svg": "0.6.6",
     "esbuild": "0.25.12",
     "playwright": "1.59.1",
-    "@lonyi/lloom-ui": "workspace:*",
-    "@lonyi/lloom-scene": "workspace:*",
+    "@lonyi/lloom-ui": "0.5.1",
+    "@lonyi/lloom-scene": "0.3.1",
     "typescript": "5.9.3",
     "@lonyi/lloom-preview-runner": "workspace:*"
   },

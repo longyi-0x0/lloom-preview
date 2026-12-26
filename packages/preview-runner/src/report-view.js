@@ -1,4 +1,5 @@
-import { mountBrowserGallery } from "../../../apps/design/src/gallery/browser-view.ts";
+import { mountBrowserGallery } from "@lonyi/lloom-ui/browser-gallery";
+import "@lonyi/lloom-ui/browser-gallery.css";
 import "./report-view.css";
 
 const data = JSON.parse(document.getElementById("gallery-data").textContent);

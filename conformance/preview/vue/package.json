@@ -2,8 +2,8 @@
   "name": "lloom-example-vue",
   "private": true,
   "scripts": {
-    "gallery": "node ../../../apps/cli/cli.cjs preview",
-    "live": "node ../../../apps/cli/cli.cjs preview live",
-    "verify": "node ../../../apps/cli/cli.cjs preview check"
+    "gallery": "lloom preview",
+    "live": "lloom preview live",
+    "verify": "lloom preview check"
   }
 }

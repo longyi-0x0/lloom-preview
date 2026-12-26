@@ -27,7 +27,7 @@ function Gallery() {
 }
 
 export const GalleryOverview = definePreview({
-  design: "../../../packages/ui/docs/gallery.lloom#GalleryView",
+  design: "@lonyi/lloom-ui/gallery.lloom#GalleryView",
   component: Gallery,
   states: {
     Overview: {

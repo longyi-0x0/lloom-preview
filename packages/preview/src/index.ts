@@ -5,8 +5,8 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import {
   readDocuments, readSourceRegions, resolveEvents, resolveStateLayers, type Annotation, type Document,
 } from "@lonyi/lloom-core";
-import { projectSizeResolver, readDesignProject } from "../../../apps/design-project.cjs";
-import { findProjectConfig } from "../../../apps/design-project-file.mjs";
+import { projectSizeResolver, readDesignProject } from "@lonyi/lloom-project";
+import { findProjectConfig } from "@lonyi/lloom-project/node";
 
 const ignored = new Set([".git", ".lib", ".next", ".lloom-preview", ".output", "node_modules", "dist", "build", "coverage"]);
 const message = (error: unknown) => error instanceof Error ? error.message : String(error);

@@ -1,6 +1,6 @@
 # Preview Runner v1
 
-一个实现工程通过 `lloom.package.json` 选择一个可执行程序。Host 负责解析设计、收集完整的应验范围、生成参考图和验收报告。Runner 在自己的运行环境构造组件，返回实际画面，按能力提供行为检查和实时窗口。实现 `describe`、`list`、`render` 和会话清理即可使用快照画廊。可参照 [Web Runner](../../packages/preview-web/src/web-provider.cjs)、[AppKit Runner](../../conformance/preview/swift/Runner.swift) 与[最小测试程序](../../test/preview-commands.test.cjs)。
+一个实现工程通过 `lloom.package.json` 选择一个可执行程序。Host 负责解析设计、收集完整的应验范围、生成参考图和验收报告。Runner 在自己的运行环境构造组件，返回实际画面，按能力提供行为检查和实时窗口。实现 `describe`、`list`、`render` 和会话清理即可使用快照画廊。可参照 [Web Runner](../../packages/preview-web/src/web-provider.cjs)、[AppKit Runner](../../conformance/preview/swift/Runner.swift) 与[最小测试程序](https://github.com/longyi-0x0/lloom-workspace/blob/main/test/preview-commands.test.cjs)。
 
 ## 工程配置
 
@@ -15,7 +15,7 @@
 
 - 从当前目录或 `--package` 指定目录向上找最近的 `lloom.package.json`。配置所在目录是实现根，也是子进程工作目录。可选的 `version` 默认 1，`name` 默认取目录名。
 - 必填的 `runner` 可以为 `"react"` 或 `{ "id": "react", "options": {} }`。按实现根向上寻找 `node_modules/.bin/lloom-preview-react`，再查 PATH。也可使用示例中的 command 和字符串数组 args，路径相对实现根。id 和 command 二选一。options 原样交给 Runner。Host 直接启动程序，无需拼接 Shell 命令。
-- `design` 默认 `.`。本地目录用 `./`、`../` 或绝对路径表示。可省略设计工程配置，省略尺寸的 Region 仍需由最近的 [设计工程](../design-project.md) 提供视口。仅有设计工程时，在其目录执行 `lloom preview` 可浏览设计。
+- `design` 默认 `.`。本地目录用 `./`、`../` 或绝对路径表示。可省略设计工程配置，省略尺寸的 Region 仍需由最近的 [设计工程](https://github.com/longyi-0x0/lloom/blob/f43c13b1549ea2258d3e807ff6643689e841f0c1/docs/design-project.md) 提供视口。仅有设计工程时，在其目录执行 `lloom preview` 可浏览设计。
 - 只有已信任的工程才能启动 Runner。列举实现也会启动进程。单纯打开 Design、读取设计输入或浏览离线报告不会启动 Runner。
 
 ### 设计包及地址

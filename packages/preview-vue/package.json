@@ -1,12 +1,12 @@
 {
   "name": "@lonyi/lloom-vue",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Vue adapter for lloom component Previews",
   "license": "MIT",
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "https://github.com/longyi-0x0/lloom.git",
+    "url": "https://github.com/longyi-0x0/lloom-preview.git",
     "directory": "packages/preview-vue"
   },
   "dependencies": {
