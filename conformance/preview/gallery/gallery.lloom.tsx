@@ -2,8 +2,8 @@ import { useLayoutEffect, useRef } from "react";
 import { definePreview } from "@lonyi/lloom-react";
 import { mountGallery } from "@lonyi/lloom-ui/gallery";
 import { scanProject } from "@lonyi/lloom-ui/gallery-catalog";
-import gallerySource from "@lonyi/lloom-ui/gallery.lloom";
-import panelSource from "@lonyi/lloom-ui/panel.lloom";
+import gallerySource from "@lonyi/lloom-ui/docs/pages/gallery.lloom";
+import panelSource from "@lonyi/lloom-ui/docs/components/panel.lloom";
 import "@lonyi/lloom-ui/ui.css";
 import "@lonyi/lloom-ui/gallery.css";
 
@@ -27,7 +27,7 @@ function Gallery() {
 }
 
 export const GalleryOverview = definePreview({
-  design: "@lonyi/lloom-ui/gallery.lloom#GalleryView",
+  design: "@lonyi/lloom-ui/docs/pages/gallery.lloom#GalleryView",
   component: Gallery,
   states: {
     Overview: {
