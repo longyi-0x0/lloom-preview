@@ -173,7 +173,10 @@ function constraintsFor(doc: Document | undefined, state: string | null) {
   if (doc) {
     collect("region", doc.annotations);
     collect("state/" + state, doc.states.find(item => item.id === state)?.annotations);
-    for (const layer of resolveStateLayers(doc, state ?? undefined) ?? []) collect("layer/" + layer.id, layer.annotations);
+    const layers = state === null
+      ? doc.layers.filter(layer => !layer.portal)
+      : resolveStateLayers(doc, state ?? undefined) ?? [];
+    for (const layer of layers) collect("layer/" + layer.id, layer.annotations);
     for (const [index, event] of resolveEvents(doc, state ?? undefined).entries()) collect("event/" + index, event.annotations);
   }
   return result;

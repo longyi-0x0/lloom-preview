@@ -122,7 +122,6 @@ async function artifacts(settings, index, result, directory, file) {
     const generated = join(directory, "gallery.html");
     if (file) await copyFile(generated, file);
     else if (!singleFile) await rename(generated, result.gallery);
-    result.passed = !result.cases.some(row => ["failed", "timeout", "design-error"].includes(row.execution));
     if (!singleFile) {
       result.manifest = join(directory, "catalog.json");
       await save(result.manifest, { version: 1, components: index.components.map(({ design, name, group, states }) =>

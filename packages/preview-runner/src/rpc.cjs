@@ -1,10 +1,20 @@
 const { spawn } = require("node:child_process");
 const { createInterface } = require("node:readline");
+const { delimiter } = require("node:path");
 
 // Each CLI invocation owns one connection, including all cases in a batch.
 async function connect(project, timeout) {
   const { command, args, options, id } = project.runner;
-  const child = spawn(command, args, { cwd: project.cwd, stdio: ["pipe", "pipe", "inherit"] });
+  const child = spawn(command, args, {
+    cwd: project.cwd,
+    stdio: ["pipe", "pipe", "inherit"],
+    shell: process.platform === "win32" && /\.(?:cmd|bat)$/i.test(command),
+    windowsHide: true,
+    env: {
+      ...process.env,
+      NODE_PATH: [project.runner.nodePath, process.env.NODE_PATH].filter(Boolean).join(delimiter) || undefined,
+    },
+  });
   const lines = createInterface({ input: child.stdout });
   const pending = new Map();
   let serial = 0, failure, closing;
