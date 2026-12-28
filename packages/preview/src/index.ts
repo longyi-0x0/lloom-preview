@@ -6,7 +6,7 @@ import {
   readDocuments, readSourceRegions, resolveEvents, resolveStateLayers, type Annotation, type Document,
 } from "@lonyi/lloom-core";
 import { projectSizeResolver, readDesignProject } from "@lonyi/lloom-project";
-import { findProjectConfig } from "@lonyi/lloom-project/node";
+import { findProjectConfig, resolveDesignImport } from "@lonyi/lloom-project/node";
 
 const ignored = new Set([".git", ".lib", ".next", ".lloom-preview", ".output", "node_modules", "dist", "build", "coverage"]);
 const message = (error: unknown) => error instanceof Error ? error.message : String(error);
@@ -134,9 +134,7 @@ function designLoader(conditions: Scope["conditions"]) {
           return size(region, moduleId);
         },
         resolveImport(specifier, importer) {
-          if (!/^\.\.?\//.test(specifier) || !specifier.endsWith(".lloom"))
-            throw new Error("Expected a relative .lloom import: " + specifier);
-          const id = realpathSync(resolve(dirname(importer), specifier));
+          const id = resolveDesignImport(specifier, importer);
           return { id, source: read(id, dependencies) };
         },
       });
